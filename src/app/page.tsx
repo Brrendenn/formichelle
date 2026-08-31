@@ -1,69 +1,105 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { HeroEnvelope } from "@/components/HeroEnvelope";
+import { PolaroidCard } from "@/components/PolaroidCard";
+import { EditorialLexicon } from "@/components/EditorialLexicon";
+import { MicrophoneCandle } from "@/components/MicrophoneCandle";
+import { ScratchCard } from "@/components/ScratchCard";
+import { FloatingAudio } from "@/components/FloatingAudio";
 
 export default function Home() {
+  const [unlocked, setUnlocked] = useState(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="relative min-h-screen px-4 pb-32">
+      <FloatingAudio autoPlayTrigger={unlocked} />
+      <HeroEnvelope onOpen={() => setUnlocked(true)} />
+
+      {unlocked && (
+        <div className="mx-auto max-w-4xl pt-24 sm:pt-36">
+          {/* Act 1: Hero */}
+          <section className="text-center">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-xs uppercase tracking-[0.3em] text-amber-300/80"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Edition No. 21 ✦ A Private Archive
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mt-4 font-serif text-5xl italic tracking-tight text-zinc-100 sm:text-7xl"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              Happy Birthday, My Love
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="mx-auto mt-4 max-w-lg text-sm text-zinc-400 leading-relaxed font-light"
+            >
+              Photos of our moments together, a special birthday wish, and a
+              secret surprise waiting for you at the end.
+            </motion.p>
+          </section>
+
+          {/* Act 2: Draggable Polaroids */}
+          <section className="relative mt-20 flex flex-wrap items-center justify-center gap-6 py-12">
+            <PolaroidCard
+              src="/photos/photo1.jpeg"
+              caption="Our Weekend Dates"
+              initialRotate={-4}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <PolaroidCard
+              src="/photos/photo2.jpeg"
+              caption="How Beautiful You Are"
+              initialRotate={3}
+            />
+            <PolaroidCard
+              src="/photos/photo3.jpeg"
+              caption="Your Favorite Photo"
+              initialRotate={-2}
+            />
+          </section>
+
+          {/* Act 3: Filterable Memory Gallery */}
+          <EditorialLexicon />
+
+          {/* Act 4: Microphone-Enabled Candle Blow Ritual */}
+          <MicrophoneCandle />
+
+          {/* Act 5: The Letter & Scratch Off */}
+          <section className="mt-16 rounded-3xl border border-white/10 bg-zinc-900/40 p-8 sm:p-14 backdrop-blur-md text-center">
+            <span className="text-xs uppercase tracking-[0.3em] text-amber-300/80">
+              Chapter 04 ✦ The Letter
+            </span>
+            <div className="mx-auto mt-6 max-w-xl space-y-4 font-serif text-lg italic text-zinc-300 leading-relaxed">
+              <p>
+                &ldquo;Every day with you is a gentle reminder of how beautiful
+                life can be. Thank you for your warmth, your laughter, and for
+                being my favorite part of every day.&rdquo;
+              </p>
+              <p className="text-sm not-italic font-sans text-zinc-500 pt-2">
+                Forever & Always,
+              </p>
+              <p className="text-sm not-italic font-sans text-zinc-500">
+                I Love You So Much Sayangku
+              </p>
+            </div>
+
+            <div className="mt-12">
+              <ScratchCard
+                revealText="Shopping Budget of Rp 2.750.000 for your Birthday Gift"
+                subText="Get Ready to Shop! 🎁"
+              />
+            </div>
+          </section>
         </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }
